@@ -1,0 +1,92 @@
+# uu的神
+
+iQOO 15 Ultra (V2546A) 的 GPU / CPU 频率调节工具（Android）。
+
+通过 root 调整 CPU/GPU 频率，提供多档模式、自定义频率、悬浮窗频率小窗和个性化外观。
+支持 **临时 root + Shizuku** 与 **永久 root（直接 su）** 两种方式。
+
+## 功能
+
+- 实时显示 CPU 小核 (cpu0–5)、大核 (cpu6–7)、GPU 的频率与上限
+- 四种模式：
+  - 极致性能：cpu0–5 3.63GHz / cpu6–7 4.61GHz / GPU 1200MHz（锁频）
+  - 性能模式：cpu0–5 3.63GHz / cpu6–7 4.26GHz / GPU 1200MHz（锁频）
+  - 均衡模式：cpu0–5 上限 2.36GHz / cpu6–7 上限 2.67GHz / GPU 826MHz（自动降频）
+  - 省电模式：cpu0–5 上限 1.44GHz / cpu6–7 上限 1.38GHz / GPU 500MHz（自动降频）
+- 自定义频率：从设备支持的频率档里选择
+- 温控冻结/解冻开关、boost 高频档开关
+- 恢复默认：还原到开机时的原始状态（自动记录第一次改动前的状态）
+- 悬浮窗：在其他应用上层显示小核/大核/GPU 频率与进度条，点击可收成单项
+- 个性化：封面/背景自定义、背景透明度、全屏背景、白色/黑色/跟随系统、强调色色相自定义
+- 首次启动有使用说明公告，可收起成一行
+- 更新检查：从 JSON 地址检查新版本并提示更新
+
+## 使用条件
+
+- 机型：iQOO 15 Ultra (V2546A)
+- 临时 root（需要保持 Shizuku 运行）或永久 root（直接 su）
+- Android 13 及以上（编译 SDK 35，minSdk 21）
+
+## 安装
+
+直接安装 `release/uu-shen.apk`。
+
+第一次打开时按提示授予 Shizuku 权限与 root 权限；悬浮窗需要“显示在其他应用上层”权限。
+
+## 注意
+
+- 所有调频改动只在运行期生效，重启手机后恢复。
+- 冻结温控后系统不再按温度自动降频，温度保护也会暂停——请自行做好散热，注意温度。
+- 关闭温控有烧机风险，使用造成的后果自负。
+- 仅适用于 iQOO 15 Ultra (V2546A)，其他机型可能不工作。
+
+## 更新检查（可选）
+
+`update.json` 格式：
+
+```json
+{
+  "versionCode": 13,
+  "versionName": "1.0",
+  "url": "https://raw.githubusercontent.com/<user>/<repo>/main/release/uu-shen.apk",
+  "notes": "更新说明"
+}
+```
+
+在 App 的 个性化设置 → 更新 里填写这个 JSON 的 URL，之后打开 App 会自动检查新版本。
+发布新版本时：把 `versionCode` +1，替换 APK，并更新 JSON 里的 url 和 notes。
+
+## 目录结构
+
+```
+app/
+  AndroidManifest.xml
+  src/com/dsh/perf/MainActivity.java
+  assets/index.html          # 界面 (WebView)
+  assets/dsh_tune.sh         # 调频脚本
+  assets/dsh_status.sh       # 状态采集循环
+  assets/rish                # Shizuku rish 脚本
+  assets/rish_shizuku.dex    # rish 加载器
+  res/mipmap-*               # 应用图标
+release/uu-shen.apk          # 最新安装包
+update.json
+```
+
+## 构建
+
+需要 JDK、Android SDK（platform android-23 用于 aapt、android-35 用于 javac）、build-tools dx、apksigner、zipalign。
+
+```
+javac -encoding UTF-8 -source 8 -target 8 -classpath android.jar -d obj src/com/dsh/perf/MainActivity.java
+dx --dex --min-sdk-version=21 --output=classes.dex obj/
+aapt package -f -M AndroidManifest.xml -S res -A assets -I android-23/android.jar -F app-unsigned.apk
+# 把 classes.dex 加入 apk
+zipalign -f 4 app-unsigned.apk app-aligned.apk
+apksigner sign --ks keystore --out uu-shen.apk app-aligned.apk
+```
+
+签名密钥请自行保管，发布新版本必须用同一个密钥才能覆盖安装。
+
+## 免责声明
+
+本项目仅供学习交流使用，请勿用于商业用途。修改设备频率、关闭温控有损坏硬件或影响系统的风险，使用者自行承担。
