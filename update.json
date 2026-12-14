@@ -1,6 +1,6 @@
 {
-  "versionCode": 14,
-  "versionName": "1.1",
-  "url": "https://github.com/zhongyaodeyun886-netizen/uu-shen/releases/download/v1.1/uu-shen.apk",
-  "notes": "更新检查支持 API 读取"
+  "versionCode": 15,
+  "versionName": "1.2",
+  "url": "https://github.com/zhongyaodeyun886-netizen/uu-shen/releases/download/v1.2/uu-shen.apk",
+  "notes": "机型检测提示；非 V2546A 设备会提示部分功能可能不可用"
 }
