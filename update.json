@@ -1,6 +1,6 @@
 {
-  "versionCode": 36,
-  "versionName": "1.6",
-  "url": "https://github.com/zhongyaodeyun886-netizen/uu-shen/releases/download/v1.6/uu-shen.apk",
-  "notes": "视频背景/天气粒子/节日彩蛋/面板与文字颜色/左右滑动等"
+  "versionCode": 52,
+  "versionName": "1.7",
+  "url": "https://github.com/zhongyaodeyun886-netizen/uu-shen/releases/download/v1.7/uu-shen.apk",
+  "notes": "运行内存/后台保活/其他应用保活/高温保护/自动化/自检/曲线/配置与诊断导出/快捷方式与快捷设置磁贴"
 }
