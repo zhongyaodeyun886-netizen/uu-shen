@@ -1,6 +1,6 @@
 {
-  "versionCode": 52,
-  "versionName": "1.7",
-  "url": "https://github.com/zhongyaodeyun886-netizen/uu-shen/releases/download/v1.7/uu-shen.apk",
-  "notes": "运行内存/后台保活/其他应用保活/高温保护/自动化/自检/曲线/配置与诊断导出/快捷方式与快捷设置磁贴"
+  "versionCode": 66,
+  "versionName": "1.8",
+  "url": "https://github.com/zhongyaodeyun886-netizen/uu-shen/releases/download/v1.8/uu-shen.apk",
+  "notes": "温度浮窗（CPU/电池切换，透明材质/透明度）、GPU 1200 修复、解锁 90°C 硬件热限并保留游戏助手、持续锁频时跳过高温自动恢复；高温激进调校，异常请点恢复默认"
 }
