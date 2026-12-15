@@ -1,6 +1,6 @@
 {
-  "versionCode": 17,
-  "versionName": "1.4",
-  "url": "https://github.com/zhongyaodeyun886-netizen/uu-shen/releases/download/v1.4/uu-shen.apk",
-  "notes": "新增应用专属频率（每个应用可设不同频率）"
+  "versionCode": 22,
+  "versionName": "1.5",
+  "url": "https://github.com/zhongyaodeyun886-netizen/uu-shen/releases/download/v1.5/uu-shen.apk",
+  "notes": "应用专属频率、智能模式、应用列表修复"
 }
