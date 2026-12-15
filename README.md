@@ -1,5 +1,7 @@
 # uu的神
 
+> **版本支持**：v1.9（versionCode 69）是新的最低支持版本；v1.8 及其之前的版本不再提供在线更新。新的更新通道是 `update-v2.json`，旧的 `update.json` 已停用为版本 0。
+
 iQOO 15 Ultra (V2546A) 的 GPU / CPU 频率调节工具（Android）。
 
 通过 root 调整 CPU/GPU 频率，提供多档模式、自定义频率、悬浮窗频率小窗和个性化外观。
@@ -65,7 +67,7 @@ iQOO 15 Ultra (V2546A) 的 GPU / CPU 频率调节工具（Android）。
 
 ## 更新检查（可选）
 
-`update.json` 格式：
+`update-v2.json` 格式：
 
 ```json
 {
