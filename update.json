@@ -1,6 +1,6 @@
 {
-  "versionCode": 15,
-  "versionName": "1.2",
-  "url": "https://github.com/zhongyaodeyun886-netizen/uu-shen/releases/download/v1.2/uu-shen.apk",
-  "notes": "机型检测提示；非 V2546A 设备会提示部分功能可能不可用"
+  "versionCode": 16,
+  "versionName": "1.3",
+  "url": "https://github.com/zhongyaodeyun886-netizen/uu-shen/releases/download/v1.3/uu-shen.apk",
+  "notes": "新增风扇开关按钮、游戏时持续锁频守护"
 }
