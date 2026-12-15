@@ -50,7 +50,7 @@ iQOO 15 Ultra (V2546A) 的 GPU / CPU 频率调节工具（Android）。
 
 ## 安装
 
-直接安装 `release/uu-shen.apk`。
+直接安装仓库根目录的 `uu-shen.apk`（或从最新 Release 下载）。
 
 第一次打开时按提示授予 Shizuku 权限与 root 权限；悬浮窗需要“显示在其他应用上层”权限。
 
