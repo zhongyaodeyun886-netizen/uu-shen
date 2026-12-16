@@ -1,6 +1,6 @@
 # uu的神
 
-> **当前版本**：v2.0（versionCode 73）。v1.9（versionCode 69）及以上使用 `update-v2.json` 在线更新；v1.8 及其之前的版本不再提供在线更新（旧 `update.json` 已停用为版本 0）。
+> **当前版本**：v2.1（versionCode 74）。本版由 v2.0 移除「风扇测试」入口及相关功能，恢复原版单入口；保留 v70–v73 的保活与温控恢复修复。v1.9（versionCode 69）及以上使用 `update-v2.json` 在线更新；v1.8 及更早版本不再提供在线更新，需手动安装 v1.9 或更新版本。
 
 iQOO 15 Ultra (V2546A) 的 GPU / CPU 频率调节工具（Android）。
 
@@ -21,7 +21,7 @@ iQOO 15 Ultra (V2546A) 的 GPU / CPU 频率调节工具（Android）。
 - 悬浮窗：在其他应用上层显示小核 / 大核 / GPU / 内存 四条进度条（显示内容可自定义勾选），点击可收成单项；另有独立温度浮窗（CPU 温度 / 电池温度点按切换），浮窗背景透明材质、透明度可调
 - v1.8：GPU 满频修复（解锁 GPU 冷却设备与 kgsl 功率限制）、移除 90°C CPU 硬件热限模块、锁频时暂停会改频的性能服务并保留游戏助手/键盘；高温调校较激进，如出现过热或功能异常请点「恢复默认」
 - 应用专属频率：给单个应用设定档位/自定义频率，切过去自动应用，离开恢复全局
-- v2.0：新增独立入口「uu神 风扇测试」，可按 CPU/电池温度自动或手动调节风扇 PWM（0–100%），并可接管游戏魔盒；修复风扇测试页抢占原版 uu神 入口、通知 ID 冲突，以及关闭锁频后温控服务偶发未恢复的问题；合并 v70–v73 本地保活改进（开机/应用更新/看门狗拉起保活服务）
+- v2.1：从 uu神 中移除风扇测试版入口与相关功能，恢复原版单入口；保留 v70–v73 的保活与温控恢复修复
 - 智能模式：未单独配置的应用按类型自动分配（游戏→中高性能、视频/社交→均衡、其它→跟随全局）
 - 游戏时持续锁频：每秒写回频率，压过游戏助手的改频
 - 运行内存：显示总内存 / 可用 / 内存融合(zram)，支持「温和清理」（只杀后台进程）与「强制清理」（force-stop，需谨慎）
@@ -61,8 +61,6 @@ iQOO 15 Ultra (V2546A) 的 GPU / CPU 频率调节工具（Android）。
 
 - v1.8 的调校较激进（含解锁 90°C 硬件热限、停性能服务），发热和稳定性风险更高；出现异常请立即点 App 内「恢复默认」。
 
-- 「uu神 风扇测试」是独立入口，默认模式为关闭；接管游戏魔盒时会暂停相关系统进程，可能影响游戏助手/悬浮键盘，可随时关闭并停止。
-
 - 所有调频改动只在运行期生效，重启手机后恢复。
 - 冻结温控后系统不再按温度自动降频，温度保护也会暂停——请自行做好散热，注意温度。
 - 关闭温控有烧机风险，使用造成的后果自负。
@@ -84,25 +82,22 @@ iQOO 15 Ultra (V2546A) 的 GPU / CPU 频率调节工具（Android）。
 在 App 的 个性化设置 → 更新 里填写这个 JSON 的 URL，之后打开 App 会自动检查新版本。
 发布新版本时：把 `versionCode` +1，替换 APK，并更新 JSON 里的 url 和 notes。
 
+> 说明：App 只在界面加载时自动检查更新；如果 App 一直挂在后台，需要重新打开 App，或在「个性化设置 → 更新」里点「立即检查更新」。v1.8 及更早版本不会收到在线更新提示，需要手动安装 v1.9 或更新版本。
+
 ## 目录结构
 
 ```
 app/
   AndroidManifest.xml
-  src/com/dsh/perf/          # MainActivity / FanTestActivity / FanService 等
+  src/com/dsh/perf/          # MainActivity / KeepAliveService / ModeTileService 等
   assets/index.html          # 主界面 (WebView)
   assets/dsh_tune.sh         # 调频脚本
   assets/dsh_status.sh       # 状态采集/锁频循环
-  assets/fan_daemon.sh       # 风扇测试守护脚本
-  assets/fan_stop.sh         # 风扇测试停止脚本
-  assets/fan_test.html       # 风扇测试页面
   assets/rish                # Shizuku rish 脚本
   assets/rish_shizuku.dex    # rish 加载器
   res/mipmap-*               # 应用图标
 uu-shen-source.zip           # 源码包（上述 app/ 目录）
 uu-shen.apk                  # 最新安装包
-update-v2.json               # 当前更新通道
-update.json                  # 旧更新通道（已停用）
 ```
 
 ## 构建
@@ -110,7 +105,7 @@ update.json                  # 旧更新通道（已停用）
 需要 JDK、Android SDK（platform android-23 用于 aapt、android-35 用于 javac）、build-tools dx、apksigner、zipalign。
 
 ```
-javac -encoding UTF-8 -source 8 -target 8 -classpath android.jar -d obj src/com/dsh/perf/MainActivity.java
+javac -encoding UTF-8 -source 8 -target 8 -classpath android.jar -d obj src/com/dsh/perf/*.java
 dx --dex --min-sdk-version=21 --output=classes.dex obj/
 aapt package -f -M AndroidManifest.xml -S res -A assets -I android-23/android.jar -F app-unsigned.apk
 # 把 classes.dex 加入 apk
