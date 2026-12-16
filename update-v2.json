@@ -1,6 +1,6 @@
 {
-  "versionCode": 73,
-  "versionName": "2.0",
-  "url": "https://github.com/zhongyaodeyun886-netizen/uu-shen/releases/download/v2.0/uu-shen.apk",
-  "notes": "v2.0：新增「uu神 风扇测试」独立入口（自动/手动风扇 + 游戏魔盒接管）；修复原版入口被测试页抢占、通知 ID 冲突和关闭锁频后温控服务偶发未恢复；合并 v70–v73 保活/稳定性改进。"
+  "versionCode": 74,
+  "versionName": "2.1",
+  "url": "https://github.com/zhongyaodeyun886-netizen/uu-shen/releases/download/v2.1/uu-shen.apk",
+  "notes": "v2.1：移除「uu神 风扇测试」入口，恢复原版单入口；保留 v70–v73 的保活与温控恢复修复。"
 }
