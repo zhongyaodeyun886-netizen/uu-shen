@@ -1,6 +1,6 @@
 {
-  "versionCode": 78,
-  "versionName": "2.2",
-  "url": "https://github.com/zhongyaodeyun886-netizen/uu-shen/releases/download/v2.2/uu-shen.apk",
-  "notes": "v2.2：新增锁频时高温保护与接管游戏魔盒开关；修复重启后残余锁频标记复用；高温保护默认关闭。"
+  "versionCode": 81,
+  "versionName": "2.3",
+  "url": "https://github.com/zhongyaodeyun886-netizen/uu-shen/releases/download/v2.3/uu-shen.apk",
+  "notes": "v2.3：修复切换模式后风扇停转（锁频期间按 CPU 温度接管风扇）；修复智能模式规则前两行无法点击。"
 }
